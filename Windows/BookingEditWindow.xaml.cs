@@ -24,6 +24,7 @@ namespace DatabaseIDZ.Windows
             {
                 TitleTextBlock.Text = $"Редактирование заказа №{_booking.IdBooking}";
                 ClientTextBox.Text = _booking.IdClientNavigation?.FnClient;
+                PhoneTextBox.Text = _booking.IdClientNavigation?.NumberClient;
                 EquipTextBox.Text = _booking.IdEquipNavigation?.NameEquip;
                 ManagerComboBox.SelectedValue = _booking.IdManager;
                 
@@ -61,11 +62,17 @@ namespace DatabaseIDZ.Windows
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             string typedClientName = ClientTextBox.Text?.Trim();
+            string typedPhone = PhoneTextBox.Text?.Trim();
             string typedEquipName = EquipTextBox.Text?.Trim();
 
             if (string.IsNullOrWhiteSpace(typedClientName))
             {
                 MessageBox.Show("Пожалуйста, введите ФИО клиента.", "Валидация", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(typedPhone))
+            {
+                MessageBox.Show("Пожалуйста, введите номер телефона клиента.", "Валидация", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (string.IsNullOrWhiteSpace(typedEquipName))
@@ -93,11 +100,17 @@ namespace DatabaseIDZ.Windows
                     client = new Client 
                     { 
                         FnClient = typedClientName, 
-                        NumberClient = "0000000000" // Default phone number for new clients
+                        NumberClient = typedPhone
                     };
                     _context.Clients.Add(client);
-                    _context.SaveChanges(); // Persist to get ID
                 }
+                else
+                {
+                    // Update phone number if it changed
+                    client.NumberClient = typedPhone;
+                    _context.Clients.Update(client);
+                }
+                _context.SaveChanges(); // Persist client changes
 
                 // Find or create Equipment for this Client
                 var equip = _context.ClientEquips.FirstOrDefault(eq => eq.IdClient == client.IdClient && eq.NameEquip.ToLower() == typedEquipName.ToLower());
