@@ -1,0 +1,106 @@
+<UserControl x:Class="DatabaseIDZ.Views.ReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DatabaseIDZ.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Аналитический отчет по выручке" Style="{StaticResource HeaderLabel}" Grid.Column="0" VerticalAlignment="Center"/>
+            <Button Content="Печать отчета" Style="{StaticResource PrimaryBtn}" Click="PrintReport_Click" Grid.Column="1"/>
+        </Grid>
+
+        <!-- Period Selectors Card -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Период с:" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13" Margin="0,0,10,0" Grid.Column="0"/>
+                <DatePicker x:Name="StartDatePicker" SelectedDateChanged="Period_Changed" Height="34" Grid.Column="1" VerticalAlignment="Center"/>
+
+                <TextBlock Text="по:" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13" Margin="20,0,10,0" Grid.Column="2"/>
+                <DatePicker x:Name="EndDatePicker" SelectedDateChanged="Period_Changed" Height="34" Grid.Column="3" VerticalAlignment="Center"/>
+                
+                <Button Content="Показать" Style="{StaticResource SecondaryBtn}" Click="ShowReport_Click" Grid.Column="4" HorizontalAlignment="Left" Margin="20,0,0,0" Height="34" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- KPI Cards Grid -->
+        <Grid Grid.Row="2" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Card 1: Total Revenue -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,8,0" Padding="15">
+                <StackPanel>
+                    <TextBlock Text="Общая выручка" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TotalRevenueText" Text="0.00 руб." Foreground="{StaticResource GreenBrush}" FontSize="20" FontWeight="Bold" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 2: Billed Orders -->
+            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="8,0,8,0" Padding="15">
+                <StackPanel>
+                    <TextBlock Text="Оплаченные заказы" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="BilledOrdersText" Text="0" Foreground="{StaticResource TextPrimaryBrush}" FontSize="20" FontWeight="Bold" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 3: Active Orders -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Margin="8,0,8,0" Padding="15">
+                <StackPanel>
+                    <TextBlock Text="В процессе ремонта" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="ActiveOrdersText" Text="0" Foreground="{StaticResource AccentSecondaryBrush}" FontSize="20" FontWeight="Bold" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 4: Avg Bill -->
+            <Border Grid.Column="3" Style="{StaticResource CardBorder}" Margin="8,0,0,0" Padding="15">
+                <StackPanel>
+                    <TextBlock Text="Средний чек" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="AvgBillText" Text="0.00 руб." Foreground="{StaticResource TextPrimaryBrush}" FontSize="20" FontWeight="Bold" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Dynamic Chart Drawing Panel -->
+        <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="20" Margin="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="График распределения выручки по дням" Grid.Row="0" Foreground="{StaticResource TextPrimaryBrush}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                
+                <!-- Chart Canvas Wrapper -->
+                <Viewbox Grid.Row="1" Stretch="Fill">
+                    <Canvas x:Name="ChartCanvas" Width="700" Height="250" Background="Transparent"/>
+                </Viewbox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

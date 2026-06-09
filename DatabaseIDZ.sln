@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37314.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatabaseIDZ", "DatabaseIDZ.csproj", "{0A24E65C-BA51-D27B-C670-C983A8B03B37}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0A24E65C-BA51-D27B-C670-C983A8B03B37}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A24E65C-BA51-D27B-C670-C983A8B03B37}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A24E65C-BA51-D27B-C670-C983A8B03B37}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A24E65C-BA51-D27B-C670-C983A8B03B37}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D9BC133A-C050-4D3E-B063-787DBB206CEA}
+	EndGlobalSection
+EndGlobal

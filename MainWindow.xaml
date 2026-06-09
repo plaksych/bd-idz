@@ -1,0 +1,47 @@
+<Window x:Class="DatabaseIDZ.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DatabaseIDZ"
+        mc:Ignorable="d"
+        Title="РемонтСервис - ИС Учета Ремонта Техники" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource BgDarkBrush}"
+        Icon="app_icon.png">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar Panel -->
+        <Border Grid.Column="0" Background="{StaticResource BgSidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="90"/> <!-- Logo / Title -->
+                    <RowDefinition Height="*"/>  <!-- Navigation -->
+                </Grid.RowDefinitions>
+
+                <!-- Logo Section -->
+                <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <TextBlock Text="РемонтСервис" Foreground="{StaticResource TextPrimaryBrush}" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="ИС Учета Ремонта" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- Navigation List -->
+                <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                    <RadioButton x:Name="NavBookings" Content="Заказы на ремонт" Style="{StaticResource NavButton}" IsChecked="True" Checked="Navigation_Checked"/>
+                    <RadioButton x:Name="NavClients" Content="Клиенты и Техника" Style="{StaticResource NavButton}" Checked="Navigation_Checked"/>
+                    <RadioButton x:Name="NavServices" Content="Справочники" Style="{StaticResource NavButton}" Checked="Navigation_Checked"/>
+                    <RadioButton x:Name="NavReports" Content="Отчеты и Выручка" Style="{StaticResource NavButton}" Checked="Navigation_Checked"/>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1" Background="{StaticResource BgMediumBrush}">
+            <ContentControl x:Name="MainContentControl"/>
+        </Grid>
+    </Grid>
+</Window>

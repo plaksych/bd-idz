@@ -1,0 +1,102 @@
+<UserControl x:Class="DatabaseIDZ.Views.ClientView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DatabaseIDZ.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Text="Справочник клиентов и оборудования" Style="{StaticResource HeaderLabel}" Grid.Row="0"/>
+
+        <!-- Master-Detail Content Grid -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="1.8*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT: Clients Master List -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Search Box -->
+                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="Поиск клиента" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,5"/>
+                        <TextBox x:Name="ClientSearchTextBox" TextChanged="ClientSearch_TextChanged" Height="30" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Clients DataGrid -->
+                <Border Grid.Row="1" CornerRadius="8" ClipToBounds="True" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                    <DataGrid x:Name="ClientsDataGrid" SelectionChanged="ClientsDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ФИО Клиента" Binding="{Binding FnClient}" Width="2*"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding NumberClient}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+
+                <!-- Actions for Client -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button Content="+ Клиент" Style="{StaticResource PrimaryBtn}" Click="AddClient_Click" Margin="0,0,10,0"/>
+                    <Button Content="Удалить" Style="{StaticResource DangerBtn}" Click="DeleteClient_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Splitter -->
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Stretch" Width="10" Background="Transparent" ShowsPreview="True"/>
+
+            <!-- RIGHT: Selected Client Equipment Details -->
+            <Grid Grid.Column="2" Margin="15,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Info Header card -->
+                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Выбранный клиент" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                        <TextBlock x:Name="SelectedClientNameText" Text="Клиент не выбран" Foreground="{StaticResource TextPrimaryBrush}" FontSize="16" FontWeight="Bold" Margin="0,3,0,0"/>
+                        <TextBlock x:Name="SelectedClientPhoneText" Text="-" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Equipment List -->
+                <Border Grid.Row="1" CornerRadius="8" ClipToBounds="True" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                    <Grid>
+                        <DataGrid x:Name="EquipDataGrid" SelectionChanged="EquipDataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Оборудование" Binding="{Binding NameEquip}" Width="1.5*"/>
+                                <DataGridTextColumn Header="Серийный номер" Binding="{Binding SnEquip}" Width="*"/>
+                                <DataGridTextColumn Header="Описание / Неисправность" Binding="{Binding DescriptionEquip}" Width="2*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="NoEquipMsg" Text="Нет зарегистрированного оборудования" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+
+                <!-- Actions for Equipment -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0" x:Name="EquipActionsPanel" Visibility="Collapsed">
+                    <Button Content="+ Оборудование" Style="{StaticResource PrimaryBtn}" Click="AddEquip_Click" Margin="0,0,10,0"/>
+                    <Button Content="Изменить" Style="{StaticResource SecondaryBtn}" Click="EditEquip_Click" Margin="0,0,10,0"/>
+                    <Button Content="Удалить" Style="{StaticResource DangerBtn}" Click="DeleteEquip_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
