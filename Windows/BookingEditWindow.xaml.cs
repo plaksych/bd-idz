@@ -139,6 +139,11 @@ namespace DatabaseIDZ.Windows
                 _booking.DateRequest = DateOnly.FromDateTime(RequestDatePicker.SelectedDate.Value);
                 _booking.StatusBooking = (StatusComboBox.SelectedItem as ComboBoxItem)?.Content.ToString();
 
+                // Nullify navigation properties to prevent EF Core tracking conflicts
+                _booking.IdClientNavigation = null;
+                _booking.IdEquipNavigation = null;
+                _booking.IdManagerNavigation = null;
+
                 if (isNew)
                 {
                     _context.Bookings.Add(_booking);
