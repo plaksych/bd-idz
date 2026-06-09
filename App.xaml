@@ -48,9 +48,9 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="{StaticResource BgLightBrush}"/>
+                                <Setter TargetName="border" Property="Background" Value="#E0E7FF"/>
                                 <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
-                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="False">
                                 <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
@@ -71,7 +71,7 @@
         <!-- Modern Button Styles -->
         <Style TargetType="Button" x:Key="PrimaryBtn">
             <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="15,8"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -118,7 +118,7 @@
 
         <Style TargetType="Button" x:Key="DangerBtn">
             <Setter Property="Background" Value="{StaticResource RedBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="15,8"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
