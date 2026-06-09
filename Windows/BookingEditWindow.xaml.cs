@@ -23,12 +23,8 @@ namespace DatabaseIDZ.Windows
             if (_booking != null)
             {
                 TitleTextBlock.Text = $"Редактирование заказа №{_booking.IdBooking}";
-                ClientComboBox.SelectedValue = _booking.IdClient;
-                
-                // Load equipment specifically for this client first
-                LoadClientEquipment(_booking.IdClient);
-                EquipComboBox.SelectedValue = _booking.IdEquip;
-                
+                ClientTextBox.Text = _booking.IdClientNavigation?.FnClient;
+                EquipTextBox.Text = _booking.IdEquipNavigation?.NameEquip;
                 ManagerComboBox.SelectedValue = _booking.IdManager;
                 
                 // Map DateOnly to DateTime
@@ -54,7 +50,6 @@ namespace DatabaseIDZ.Windows
         {
             try
             {
-                ClientComboBox.ItemsSource = _context.Clients.OrderBy(c => c.FnClient).ToList();
                 ManagerComboBox.ItemsSource = _context.Managers.OrderBy(m => m.FnManaged).ToList();
             }
             catch (Exception ex)
@@ -63,40 +58,19 @@ namespace DatabaseIDZ.Windows
             }
         }
 
-        private void LoadClientEquipment(int clientId)
-        {
-            try
-            {
-                EquipComboBox.ItemsSource = _context.ClientEquips.Where(eq => eq.IdClient == clientId).OrderBy(eq => eq.NameEquip).ToList();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка загрузки оборудования: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private void ClientComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (ClientComboBox.SelectedValue is int clientId)
-            {
-                LoadClientEquipment(clientId);
-            }
-            else
-            {
-                EquipComboBox.ItemsSource = null;
-            }
-        }
-
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (ClientComboBox.SelectedValue == null)
+            string typedClientName = ClientTextBox.Text?.Trim();
+            string typedEquipName = EquipTextBox.Text?.Trim();
+
+            if (string.IsNullOrWhiteSpace(typedClientName))
             {
-                MessageBox.Show("Пожалуйста, выберите клиента.", "Валидация", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Пожалуйста, введите ФИО клиента.", "Валидация", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            if (EquipComboBox.SelectedValue == null)
+            if (string.IsNullOrWhiteSpace(typedEquipName))
             {
-                MessageBox.Show("Пожалуйста, выберите оборудование.", "Валидация", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Пожалуйста, введите название оборудования.", "Валидация", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (ManagerComboBox.SelectedValue == null)
@@ -112,14 +86,42 @@ namespace DatabaseIDZ.Windows
 
             try
             {
+                // Find or create Client
+                var client = _context.Clients.FirstOrDefault(c => c.FnClient.ToLower() == typedClientName.ToLower());
+                if (client == null)
+                {
+                    client = new Client 
+                    { 
+                        FnClient = typedClientName, 
+                        NumberClient = "0000000000" // Default phone number for new clients
+                    };
+                    _context.Clients.Add(client);
+                    _context.SaveChanges(); // Persist to get ID
+                }
+
+                // Find or create Equipment for this Client
+                var equip = _context.ClientEquips.FirstOrDefault(eq => eq.IdClient == client.IdClient && eq.NameEquip.ToLower() == typedEquipName.ToLower());
+                if (equip == null)
+                {
+                    equip = new ClientEquip
+                    {
+                        IdClient = client.IdClient,
+                        NameEquip = typedEquipName,
+                        SnEquip = "Б/Н", // Default serial number
+                        DescriptionEquip = "Ремонт оборудования" // Default description
+                    };
+                    _context.ClientEquips.Add(equip);
+                    _context.SaveChanges(); // Persist to get ID
+                }
+
                 bool isNew = _booking == null;
                 if (isNew)
                 {
                     _booking = new Booking();
                 }
 
-                _booking.IdClient = (int)ClientComboBox.SelectedValue;
-                _booking.IdEquip = (int)EquipComboBox.SelectedValue;
+                _booking.IdClient = client.IdClient;
+                _booking.IdEquip = equip.IdEquip;
                 _booking.IdManager = (int)ManagerComboBox.SelectedValue;
                 _booking.DateRequest = DateOnly.FromDateTime(RequestDatePicker.SelectedDate.Value);
                 _booking.StatusBooking = (StatusComboBox.SelectedItem as ComboBoxItem)?.Content.ToString();
