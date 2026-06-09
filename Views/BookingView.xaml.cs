@@ -81,8 +81,12 @@ namespace DatabaseIDZ.Views
             var selectedBooking = BookingsDataGrid.SelectedItem as Booking;
             if (selectedBooking != null)
             {
-                ActionPanel.Visibility = Visibility.Visible;
                 SelectedBookingInfoText.Text = $"{selectedBooking.IdClientNavigation.FnClient} - {selectedBooking.IdEquipNavigation.NameEquip}";
+                SelectedBookingInfoText.Foreground = (System.Windows.Media.Brush)FindResource("TextPrimaryBrush");
+                
+                ManageItemsBtn.IsEnabled = true;
+                EditBookingBtn.IsEnabled = true;
+                DeleteBookingBtn.IsEnabled = true;
                 
                 // If booking is already closed, disable stored procedure trigger
                 if (selectedBooking.StatusBooking?.Trim() == "Закончен")
@@ -96,7 +100,13 @@ namespace DatabaseIDZ.Views
             }
             else
             {
-                ActionPanel.Visibility = Visibility.Collapsed;
+                SelectedBookingInfoText.Text = "Выберите заказ из списка...";
+                SelectedBookingInfoText.Foreground = (System.Windows.Media.Brush)FindResource("TextMutedBrush");
+                
+                ManageItemsBtn.IsEnabled = false;
+                CloseBookingBtn.IsEnabled = false;
+                EditBookingBtn.IsEnabled = false;
+                DeleteBookingBtn.IsEnabled = false;
             }
         }
 

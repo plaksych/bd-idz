@@ -15,6 +15,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
@@ -61,48 +62,46 @@
         </Border>
 
         <!-- Bookings DataGrid -->
-        <Border Grid.Row="2" CornerRadius="8" ClipToBounds="True" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
-            <Grid>
-                <DataGrid x:Name="BookingsDataGrid" SelectionChanged="BookingsDataGrid_SelectionChanged">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Клиент" Binding="{Binding IdClientNavigation.FnClient}" Width="1.5*"/>
-                        <DataGridTextColumn Header="Телефон" Binding="{Binding IdClientNavigation.NumberClient}" Width="*"/>
-                        <DataGridTextColumn Header="Оборудование" Binding="{Binding IdEquipNavigation.NameEquip}" Width="1.5*"/>
-                        <DataGridTextColumn Header="Принял менеджер" Binding="{Binding IdManagerNavigation.FnManaged}" Width="1.2*"/>
-                        <DataGridTextColumn Header="Дата запроса" Binding="{Binding DateRequest, StringFormat={}{0:dd.MM.yyyy}}" Width="*"/>
-                        <DataGridTextColumn Header="Дата закрытия" Binding="{Binding BookingCloseDate, StringFormat={}{0:dd.MM.yyyy}}" Width="*"/>
-                        <DataGridTemplateColumn Header="Статус" Width="*">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Border CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" Background="{Binding Converter={StaticResource StatusBgConverter}}">
-                                        <TextBlock Text="{Binding StatusBooking}" Foreground="White" FontWeight="Bold" FontSize="11"/>
-                                    </Border>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Сумма" Binding="{Binding BilledAmount}" Width="*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+        <Border Grid.Row="2" CornerRadius="8" ClipToBounds="True" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,0,0,10">
+            <DataGrid x:Name="BookingsDataGrid" SelectionChanged="BookingsDataGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Клиент" Binding="{Binding IdClientNavigation.FnClient}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding IdClientNavigation.NumberClient}" Width="*"/>
+                    <DataGridTextColumn Header="Оборудование" Binding="{Binding IdEquipNavigation.NameEquip}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Принял менеджер" Binding="{Binding IdManagerNavigation.FnManaged}" Width="1.2*"/>
+                    <DataGridTextColumn Header="Дата запроса" Binding="{Binding DateRequest, StringFormat={}{0:dd.MM.yyyy}}" Width="*"/>
+                    <DataGridTextColumn Header="Дата закрытия" Binding="{Binding BookingCloseDate, StringFormat={}{0:dd.MM.yyyy}}" Width="*"/>
+                    <DataGridTemplateColumn Header="Статус" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" Background="{Binding Converter={StaticResource StatusBgConverter}}">
+                                    <TextBlock Text="{Binding StatusBooking}" Foreground="White" FontWeight="Bold" FontSize="11"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding BilledAmount}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
 
-                <!-- Bottom Hover Panel (Context Options) -->
-                <Border x:Name="ActionPanel" Background="{StaticResource BgLightBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Height="60" VerticalAlignment="Bottom" Visibility="Collapsed" Padding="20,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
-                            <TextBlock Text="Выбран заказ: " Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13"/>
-                            <TextBlock x:Name="SelectedBookingInfoText" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="Bold" VerticalAlignment="Center" FontSize="13" Margin="5,0,0,0"/>
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="1">
-                            <Button Content="Услуги и Детали" Style="{StaticResource SecondaryBtn}" Click="ManageItems_Click" Margin="0,0,10,0"/>
-                            <Button x:Name="CloseBookingBtn" Content="Закрыть заказ" Style="{StaticResource PrimaryBtn}" Click="CloseBooking_Click" Margin="0,0,10,0"/>
-                            <Button Content="Изменить" Style="{StaticResource SecondaryBtn}" Click="EditBooking_Click" Margin="0,0,10,0"/>
-                            <Button Content="Удалить" Style="{StaticResource DangerBtn}" Click="DeleteBooking_Click"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
+        <!-- Bottom Action Panel -->
+        <Border x:Name="ActionPanel" Grid.Row="3" Background="{StaticResource BgLightBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Height="60" Padding="20,0" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
+                    <TextBlock Text="Выбран заказ: " Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13"/>
+                    <TextBlock x:Name="SelectedBookingInfoText" Text="Выберите заказ из списка..." Foreground="{StaticResource TextMutedBrush}" FontWeight="Bold" VerticalAlignment="Center" FontSize="13" Margin="5,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="1">
+                    <Button x:Name="ManageItemsBtn" Content="Услуги и Детали" Style="{StaticResource SecondaryBtn}" Click="ManageItems_Click" Margin="0,0,10,0" IsEnabled="False"/>
+                    <Button x:Name="CloseBookingBtn" Content="Закрыть заказ" Style="{StaticResource PrimaryBtn}" Click="CloseBooking_Click" Margin="0,0,10,0" IsEnabled="False"/>
+                    <Button x:Name="EditBookingBtn" Content="Изменить" Style="{StaticResource SecondaryBtn}" Click="EditBooking_Click" Margin="0,0,10,0" IsEnabled="False"/>
+                    <Button x:Name="DeleteBookingBtn" Content="Удалить" Style="{StaticResource DangerBtn}" Click="DeleteBooking_Click" IsEnabled="False"/>
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>
