@@ -7,7 +7,8 @@
         mc:Ignorable="d"
         Title="Спецификация заказа: Услуги и Детали" Height="550" Width="850"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
-        Background="{StaticResource BgDarkBrush}" Foreground="{StaticResource TextPrimaryBrush}">
+        Background="{StaticResource BgDarkBrush}" Foreground="{StaticResource TextPrimaryBrush}"
+        Icon="pack://application:,,,/app_icon.png">
     <Border Padding="20">
         <Grid>
             <Grid.RowDefinitions>

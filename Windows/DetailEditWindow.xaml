@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Новая деталь" Height="250" Width="400"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
-        Background="{StaticResource BgDarkBrush}" Foreground="{StaticResource TextPrimaryBrush}">
+        Background="{StaticResource BgDarkBrush}" Foreground="{StaticResource TextPrimaryBrush}"
+        Icon="pack://application:,,,/app_icon.png">
     <Border Padding="20">
         <Grid>
             <Grid.RowDefinitions>
